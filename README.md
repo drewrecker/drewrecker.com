@@ -19,7 +19,7 @@ See [MIGRATION.md](MIGRATION.md).
 | Styling | Tailwind CSS 4 + `@tailwindcss/typography` |
 | Content | TypeScript module (resume) + MDX (blog) |
 | Language | TypeScript 6.0.3 |
-| Runtime | Node 24 LTS |
+| Runtime | Node 26 LTS (pinned via `engines` in `package.json`) |
 | Hosting | Vercel — account `drewrecker`, project `drewrecker.com` |
 
 Everything is prerendered. There is no database, no CMS, and no client-side
@@ -192,7 +192,7 @@ These are current ecosystem limits, not oversights. Re-check periodically.
 | --- | --- | --- |
 | ESLint | Pinned to 9 | `eslint-plugin-react` (transitive via `eslint-config-next`) calls `context.getFilename()`, removed in ESLint 10. Lint crashes on 10. |
 | TypeScript | 6.0.3, not 7 | `typescript-eslint` peer range is `>=4.8.4 <6.1.0`. TS 7 hard-fails lint; support tracked in [typescript-eslint#10940](https://github.com/typescript-eslint/typescript-eslint/issues/10940). |
-| `@types/node` | 24, not 26 | Deliberately matched to the Node 24 runtime. Types for 26 would describe APIs the runtime lacks. |
+| `@types/node` | 26 | Matched to the Node 26 runtime set by `engines`. Bump both together. |
 | Speed Insights | Not enabled | Hobby plan allows one project at a time; the slot is used by `deletable-website`. |
 
 `npm audit`: 0 vulnerabilities.
