@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Section, TimelineItem } from "@/components/section";
+import { Bullets, Section, TimelineItem } from "@/components/section";
 import {
   awards,
   competitions,
@@ -32,7 +32,7 @@ export default async function Home() {
           aria-hidden
           className="grid-field pointer-events-none absolute inset-x-0 -top-16 h-[32rem]"
         />
-        <div className="relative grid gap-12 py-20 md:grid-cols-[1fr_auto] md:items-center md:py-28">
+        <div className="relative grid gap-8 py-16 md:grid-cols-[1fr_auto] md:items-center md:gap-12 md:py-28">
           <div className="rise">
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent">
               Technical Program Management
@@ -46,7 +46,7 @@ export default async function Home() {
             <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-body">
               {profile.tagline}
             </p>
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+            <div className="mt-10 flex flex-wrap items-center gap-4 print:hidden">
               <Link
                 href="/contact"
                 className="rounded-full bg-accent px-6 py-3 font-mono text-sm text-void transition-transform hover:-translate-y-0.5 hover:bg-bright"
@@ -61,7 +61,7 @@ export default async function Home() {
               </Link>
             </div>
           </div>
-          <div className="rise relative mx-auto w-48 shrink-0 sm:w-56 md:w-64">
+          <div className="rise relative order-first w-28 shrink-0 sm:w-36 md:order-none md:mx-auto md:w-64">
             <div
               aria-hidden
               className="absolute -inset-3 rounded-full bg-accent/15 blur-2xl"
@@ -98,22 +98,7 @@ export default async function Home() {
               meta={`${r.start} — ${r.end}`}
               current={r.current}
             >
-              {r.points && (
-                <ul className="mt-3 space-y-2">
-                  {r.points.map((pt) => (
-                    <li
-                      key={pt.slice(0, 40)}
-                      className="flex gap-3 text-sm leading-relaxed text-mute"
-                    >
-                      <span
-                        aria-hidden
-                        className="mt-2 size-1 shrink-0 rounded-full bg-accent/60"
-                      />
-                      {pt}
-                    </li>
-                  ))}
-                </ul>
-              )}
+              {r.points && <Bullets points={r.points} />}
             </TimelineItem>
           ))}
         </ul>
@@ -129,22 +114,7 @@ export default async function Home() {
                 org={r.org}
                 meta={`${r.start} — ${r.end}`}
               >
-                {r.points && (
-                  <ul className="mt-3 space-y-2">
-                    {r.points.map((pt) => (
-                      <li
-                        key={pt.slice(0, 40)}
-                        className="flex gap-3 text-sm leading-relaxed text-mute"
-                      >
-                        <span
-                          aria-hidden
-                          className="mt-2 size-1 shrink-0 rounded-full bg-accent/60"
-                        />
-                        {pt}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                {r.points && <Bullets points={r.points} />}
               </TimelineItem>
             ))}
           </ul>
@@ -160,11 +130,11 @@ export default async function Home() {
       </Section>
 
       <Section id="credentials" index="03" title="Certifications & Clearance">
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           {credentials.map((c) => (
             <div
               key={c.name}
-              className="rounded-lg border border-line bg-surface p-5 transition-colors hover:border-accent/50"
+              className="rounded-lg border border-line bg-surface p-5 transition-colors hover:border-accent/50 sm:first:col-span-2"
             >
               <h3 className="text-sm font-medium text-bright">{c.name}</h3>
               <p className="mt-2 font-mono text-xs text-mute">{c.detail}</p>

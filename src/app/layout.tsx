@@ -41,7 +41,7 @@ function Header() {
           <span className="text-accent">~/</span>
           drewrecker
         </Link>
-        <div className="flex items-center gap-7 font-mono text-sm text-mute">
+        <div className="flex items-center gap-5 font-mono text-sm text-mute sm:gap-7">
           <Link href="/#experience" className="transition-colors hover:text-bright">
             Resume
           </Link>
@@ -50,7 +50,7 @@ function Header() {
           </Link>
           <Link
             href="/contact"
-            className="hidden text-accent transition-colors hover:text-bright sm:inline"
+            className="text-accent transition-colors hover:text-bright"
           >
             Contact
           </Link>

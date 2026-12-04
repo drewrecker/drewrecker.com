@@ -103,12 +103,10 @@ body {
     font-size: 10.5pt;
   }
 
-  /* Site chrome, decoration, and anything purely interactive. */
+  /* Site chrome and decoration. Interactive bits use Tailwind's print:hidden. */
   header,
   footer,
-  .grid-field,
-  [href^="mailto:"].rounded-full,
-  a[href="/blog"].rounded-full {
+  .grid-field {
     display: none !important;
   }
 
