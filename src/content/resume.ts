@@ -75,7 +75,7 @@ export const summary: string[] = [
 
 export const experience: Role[] = [
   {
-    title: "Software Engineer Staff",
+    title: "Cyber Software Engineer Staff",
     org: "Lockheed Martin Skunk Works",
     start: "2024",
     end: "Present",
@@ -86,6 +86,7 @@ export const experience: Role[] = [
       "Own security approvals, RMF compliance, and the cyber schedule gating flight test activity.",
       "Developed multi-ship unmanned teaming capability using Open Mission Systems (OMS) and the Universal Command and Control Interface (UCI).",
       "Contributed to the capture and award of a new IDIQ contract vehicle.",
+      "Selected for the Lockheed Martin Rising Technical Talent Program in cybersecurity, cross domain solutions, and multi-level secure systems.",
     ],
   },
   {
@@ -209,6 +210,7 @@ export const skillGroups: SkillGroup[] = [
       "Cybersecurity Architecture",
       "RMF, ATO & IATT Approvals",
       "Cross Domain Solutions",
+      "Multi-Level Secure Systems",
       "STIG & SCAP",
       "Splunk",
       "Vulnerability Management",
