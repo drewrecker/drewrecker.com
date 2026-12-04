@@ -57,7 +57,7 @@ MDX without importing.
 | --- | --- |
 | ESLint pinned to 9 | `eslint-plugin-react` calls `context.getFilename()`, removed in ESLint 10. Lint crashes on 10. |
 | TypeScript on 6, not 7 | `typescript-eslint` peer range is `>=4.8.4 <6.1.0`. TS 7 hard-fails lint. |
-| `@types/node` on 24, not 26 | Matched to the Node 24 runtime on purpose. |
+| `@types/node` on 26, matching `engines` | Matched to the Node 26 runtime on purpose; bump both together. |
 | `'unsafe-inline'` in `script-src` | Next emits inline hydration scripts; removing it forces every page out of static generation. |
 | HSTS without `preload` | Preload-list removal takes months. Not warranted pre-cutover. |
 | No `openGraph.images` on blog posts | An explicit value overrides the generated per-post OG card. |
