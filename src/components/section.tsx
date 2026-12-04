@@ -52,3 +52,17 @@ export function TimelineItem({
     </li>
   );
 }
+
+/** Accent-dotted bullet list used under timeline roles. */
+export function Bullets({ points }: { points: string[] }) {
+  return (
+    <ul className="mt-3 space-y-2">
+      {points.map((pt) => (
+        <li key={pt.slice(0, 40)} className="flex gap-3 text-sm leading-relaxed text-mute">
+          <span aria-hidden className="mt-2 size-1 shrink-0 rounded-full bg-accent/60" />
+          {pt}
+        </li>
+      ))}
+    </ul>
+  );
+}
