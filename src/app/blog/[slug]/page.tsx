@@ -50,6 +50,9 @@ export default async function PostPage({ params }: Props) {
             headline: meta.title,
             description: meta.description,
             datePublished: meta.date,
+            dateModified: meta.date,
+            mainEntityOfPage: `${profile.site}/blog/${slug}`,
+            ...(meta.cover && { image: `${profile.site}${meta.cover}` }),
             author: { "@type": "Person", name: profile.name, url: profile.site },
           }),
         }}

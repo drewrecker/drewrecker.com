@@ -92,8 +92,10 @@ Two components are available inside posts without importing them:
 | `<Figure src alt caption priority />` | Optimized image with a caption |
 | `<Callout>…</Callout>` | Bordered aside (used for the disclaimer) |
 
-Post images go in `public/blog/`. Standard Markdown works, including GFM
-tables (via `remark-gfm`).
+Post images go in `public/blog/` and are passed to `<Figure>` as static
+imports (`import pic from "../../../public/blog/pic.webp"`, then
+`src={pic}`), so each renders at its real size with no layout shift.
+Standard Markdown works, including GFM tables (via `remark-gfm`).
 
 ---
 
@@ -220,13 +222,9 @@ Ordered by dependency. Full DNS detail in [MIGRATION.md](MIGRATION.md).
 
 ### Features
 
-- [ ] **Contact form.** Currently the site uses `mailto:` links, which silently
-      fail for visitors using browser webmail with no registered mail handler —
-      an invisible loss of inbound contact. Plan: provision Resend via the
-      Vercel Marketplace, add a `/contact` route posting to a Function, with a
-      honeypot and rate limiting. **Blocked:** Resend requires accepting its
-      marketplace terms in a browser, and the earlier link was scoped to the
-      old Vercel account, so it must be redone.
+- [x] ~~**Contact form.**~~ — shipped in #5: `/contact` posts to a Function
+      that sends via Resend, with a honeypot and minimum fill time. A real
+      rate limiter is deferred until abuse shows up (see `api/contact/route.ts`).
 - [ ] **Speed Insights**, if the Hobby single-project slot is freed or the
       account moves to Pro.
 

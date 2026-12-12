@@ -23,7 +23,11 @@ export default function NotFound() {
         <p className="mt-6 max-w-lg text-pretty text-lg leading-relaxed text-body">
           That page doesn&apos;t exist. It may have moved when this site left
           Squarespace — the old links should redirect, so if you followed one
-          that didn&apos;t, I&apos;d like to know.
+          that didn&apos;t,{" "}
+          <Link href="/contact" className="text-accent hover:text-bright">
+            I&apos;d like to know
+          </Link>
+          .
         </p>
         <div className="mt-10 flex flex-wrap gap-4">
           <Link
