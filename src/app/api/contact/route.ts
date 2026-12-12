@@ -1,4 +1,5 @@
 import { profile } from "@/content/resume";
+import { escapeHtml, validate } from "./validate";
 
 /**
  * Contact form endpoint. Sends via Resend's REST API — no SDK, since this is
@@ -8,45 +9,6 @@ import { profile } from "@/content/resume";
  * Resend's free tier permits sending to the account holder's own address. The
  * visitor's address goes in reply_to, so replying reaches them directly.
  */
-
-const MAX = { name: 100, email: 200, message: 5000 } as const;
-
-/**
- * ponytail: spam control is a honeypot plus a minimum fill time. Both are
- * stateless, which is what lets this stay a static site with one function.
- * Ceiling: a targeted script that waits and skips the honeypot gets through.
- * Upgrade path is a real rate limiter keyed on IP (Upstash Redis via the
- * Vercel Marketplace) or Vercel BotID, neither of which is worth it until
- * abuse actually shows up.
- */
-const MIN_FILL_MS = 3_000;
-
-type Payload = {
-  name?: unknown;
-  email?: unknown;
-  message?: unknown;
-  company?: unknown; // honeypot — real users never see this field
-  startedAt?: unknown;
-};
-
-const str = (v: unknown): string => (typeof v === "string" ? v.trim() : "");
-
-// Deliberately permissive: the goal is catching typos, not enforcing RFC 5322.
-const looksLikeEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-
-function escapeHtml(s: string): string {
-  return s.replace(
-    /[&<>"']/g,
-    (c) =>
-      ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;",
-      })[c]!,
-  );
-}
 
 export async function POST(request: Request) {
   const key = process.env.RESEND_API_KEY;
@@ -58,38 +20,20 @@ export async function POST(request: Request) {
     );
   }
 
-  let body: Payload;
+  let body: unknown;
   try {
-    body = (await request.json()) as Payload;
+    body = await request.json();
   } catch {
     return Response.json({ error: "Malformed request." }, { status: 400 });
   }
 
-  // Honeypot tripped, or submitted implausibly fast. Report success so a bot
-  // learns nothing from the response, but send nothing.
-  const startedAt = Number(body.startedAt);
-  const tooFast =
-    Number.isFinite(startedAt) && Date.now() - startedAt < MIN_FILL_MS;
-  if (str(body.company) !== "" || tooFast) {
-    return Response.json({ ok: true });
+  const v = validate(body);
+  // A dropped submission reports success so a bot learns nothing.
+  if (v.kind === "drop") return Response.json({ ok: true });
+  if (v.kind === "invalid") {
+    return Response.json({ error: v.error }, { status: 400 });
   }
-
-  const name = str(body.name).slice(0, MAX.name);
-  const email = str(body.email).slice(0, MAX.email);
-  const message = str(body.message).slice(0, MAX.message);
-
-  if (!name || !email || !message) {
-    return Response.json(
-      { error: "Name, email, and message are all required." },
-      { status: 400 },
-    );
-  }
-  if (!looksLikeEmail(email)) {
-    return Response.json(
-      { error: "That email address doesn't look right." },
-      { status: 400 },
-    );
-  }
+  const { name, email, message } = v;
 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",

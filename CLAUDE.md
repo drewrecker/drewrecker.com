@@ -66,7 +66,7 @@ Post images go in `public/blog/` and reach `<Figure>` as static imports
 ## Before opening a PR
 
 ```bash
-npm run build && npm run lint && npx tsc --noEmit
+npm run build && npm run lint && npx tsc --noEmit && npm test
 ```
 
 Verify rendered output rather than assuming — the preview deployment exists for
