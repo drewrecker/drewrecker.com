@@ -1,14 +1,20 @@
 import type { MDXComponents } from "mdx/types";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 
+/**
+ * `src` must be a static import (`import pic from "…/public/blog/x.webp"`),
+ * not a path string: the import carries the real intrinsic size, so the
+ * browser reserves the right box (no layout shift) and small images render
+ * at their own width instead of being upscaled to fill the column.
+ */
 function Figure({
   src,
   alt,
   caption,
   priority,
 }: {
-  src: string;
+  src: StaticImageData;
   alt: string;
   caption?: string;
   priority?: boolean;
@@ -18,11 +24,9 @@ function Figure({
       <Image
         src={src}
         alt={alt}
-        width={1400}
-        height={900}
         priority={priority}
-        sizes="(max-width: 768px) 100vw, 768px"
-        className="w-full rounded-lg border border-line object-cover"
+        sizes={`(max-width: 768px) 100vw, ${Math.min(src.width, 768)}px`}
+        className="mx-auto h-auto max-w-full rounded-lg border border-line"
       />
       {caption && (
         <figcaption className="mt-3 font-mono text-xs leading-relaxed text-mute">

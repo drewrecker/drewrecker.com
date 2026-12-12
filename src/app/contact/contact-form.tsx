@@ -32,11 +32,20 @@ export function ContactForm({ initialMessage = "" }: { initialMessage?: string }
           startedAt,
         }),
       });
-      const json = (await res.json()) as { ok?: boolean; error?: string };
-      if (!res.ok) throw new Error(json.error ?? "Something went wrong.");
+      // A platform error (timeout, 5xx page) may not be JSON; never show the
+      // visitor a parser message.
+      const json = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok)
+        throw new Error(json.error ?? "Something went wrong. Please try again.");
       setStatus("sent");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong.");
+      // fetch() itself rejects with a TypeError when offline; that message
+      // ("Failed to fetch") is just as unhelpful to a visitor.
+      setError(
+        err instanceof Error && !(err instanceof TypeError)
+          ? err.message
+          : "Something went wrong. Please try again.",
+      );
       setStatus("error");
     }
   }

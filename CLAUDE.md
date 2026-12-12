@@ -48,8 +48,9 @@ is **called**. The same rationale is at the top of `src/content/resume.ts`.
 | Everything on the homepage | `src/content/resume.ts` |
 | Blog posts | `src/content/posts/*.mdx` (auto-discovered, no index) |
 
-Post images go in `public/blog/`. `<Figure>` and `<Callout>` are available in
-MDX without importing.
+Post images go in `public/blog/` and reach `<Figure>` as static imports
+(`src={pic}`), never path strings — the import carries the real size.
+`<Figure>` and `<Callout>` are available in MDX without importing.
 
 ## Do not "fix" these — they are deliberate
 
