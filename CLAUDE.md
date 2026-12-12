@@ -65,7 +65,7 @@ MDX without importing.
 ## Before opening a PR
 
 ```bash
-npm run build && npm run lint && npx tsc --noEmit
+npm run build && npm run lint && npx tsc --noEmit && npm test
 ```
 
 Verify rendered output rather than assuming — the preview deployment exists for

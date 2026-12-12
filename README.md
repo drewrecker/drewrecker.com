@@ -35,7 +35,8 @@ npm install
 npm run dev
 ```
 
-Other scripts: `npm run build`, `npm run lint`, `npx tsc --noEmit`.
+Other scripts: `npm run build`, `npm run lint`, `npx tsc --noEmit`, `npm test`.
+CI (`.github/workflows/ci.yml`) runs lint, typecheck, and tests on every PR.
 
 ---
 
