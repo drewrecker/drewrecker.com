@@ -10,7 +10,8 @@ const field =
 
 export function ContactForm({ initialMessage = "" }: { initialMessage?: string }) {
   // Stamped on first render so the server can reject implausibly fast submits.
-  const [startedAt] = useState(() => Date.now());
+  // Monotonic, and only ever compared with itself.
+  const [startedAt] = useState(() => performance.now());
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
 
@@ -28,8 +29,8 @@ export function ContactForm({ initialMessage = "" }: { initialMessage?: string }
           name: data.get("name"),
           email: data.get("email"),
           message: data.get("message"),
-          company: data.get("company"),
-          startedAt,
+          extra: data.get("extra"),
+          elapsedMs: performance.now() - startedAt,
         }),
       });
       // A platform error (timeout, 5xx page) may not be JSON; never show the
@@ -71,7 +72,14 @@ export function ContactForm({ initialMessage = "" }: { initialMessage?: string }
           <label htmlFor="name" className="mb-2 block font-mono text-xs text-mute">
             Name
           </label>
-          <input id="name" name="name" required maxLength={100} className={field} />
+          <input
+            id="name"
+            name="name"
+            autoComplete="name"
+            required
+            maxLength={100}
+            className={field}
+          />
         </div>
         <div>
           <label htmlFor="email" className="mb-2 block font-mono text-xs text-mute">
@@ -81,6 +89,7 @@ export function ContactForm({ initialMessage = "" }: { initialMessage?: string }
             id="email"
             name="email"
             type="email"
+            autoComplete="email"
             required
             maxLength={200}
             className={field}
@@ -103,10 +112,11 @@ export function ContactForm({ initialMessage = "" }: { initialMessage?: string }
         />
       </div>
 
-      {/* Honeypot. Hidden from people and from screen readers; bots fill it. */}
+      {/* Honeypot. Hidden from people and from screen readers; bots fill it.
+          Named so browser autofill has no reason to: "company" would match. */}
       <div aria-hidden className="absolute left-[-9999px] h-px w-px overflow-hidden">
-        <label htmlFor="company">Company</label>
-        <input id="company" name="company" tabIndex={-1} autoComplete="off" />
+        <label htmlFor="extra">Leave this empty</label>
+        <input id="extra" name="extra" tabIndex={-1} autoComplete="off" />
       </div>
 
       {status === "error" && (
