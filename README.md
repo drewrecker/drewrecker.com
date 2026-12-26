@@ -14,8 +14,8 @@ See [MIGRATION.md](MIGRATION.md).
 
 | | |
 | --- | --- |
-| Framework | Next.js 16.3.1 (App Router, Turbopack) |
-| UI | React 19.2.8 |
+| Framework | Next.js 16.5 (App Router, Turbopack) |
+| UI | React 19.3 |
 | Styling | Tailwind CSS 4 + `@tailwindcss/typography` |
 | Content | TypeScript module (resume) + MDX (blog) |
 | Language | TypeScript 6.0.3 |
