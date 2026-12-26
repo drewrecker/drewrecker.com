@@ -22,9 +22,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: profile.name,
-    title: `${profile.name} — ${profile.title}`,
-    description: profile.tagline,
-    url: "/",
+    // Inherited by every page: "./" resolves to the current path, and title and
+    // description are omitted so each page's own fill in.
+    url: "./",
   },
   other: { "theme-color": "#08090b" },
   twitter: { card: "summary_large_image", creator: "@drewwrecker" },
